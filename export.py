@@ -21,7 +21,9 @@ import pyarrow.parquet as pq
 from ddb import DEVICE, client, query_page
 
 TABLES = ["acc", "gyr", "ain", "fft", "data", "env", "connected"]
-T_FROM, T_TO = 0, 4_102_444_800_000  # whole history: 1970 .. 2100, Unix ms
+# Up to the firmware change on 2026-10-28 18:01 UTC: later `data` packets store
+# values already in g, which the v2 scaling then multiplies again (firmware bug).
+T_FROM, T_TO = 0, 1_793_210_460_000 - 1  # Unix ms, exclusive of 2026-10-28 18:01:00 UTC
 PAGE_CAP = 3000          # hard cap per table (300k items); the probe saw <= ~65k
 PAGES_PER_PART = 50      # one Parquet part file per 50 pages
 MIN_FREE_BYTES = 5 * 1024**3

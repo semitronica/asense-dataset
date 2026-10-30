@@ -38,15 +38,15 @@ The records were exported once from the device's DynamoDB tables with paginated 
 
 | Table | Items | Query pages | Read units | First valid time (UTC) | Last time (UTC) |
 |---|---:|---:|---:|---|---|
-| acc | 98,811 | 989 | 12,469.0 | 2025-11-23 22:39 | 2026-10-28 18:47 |
-| gyr | 98,779 | 988 | 11,325.5 | 2025-11-23 22:39 | 2026-10-28 18:47 |
+| acc | 98,795 | 989 | 12,469.0 | 2025-11-23 22:39 | 2026-10-28 17:55 |
+| gyr | 98,763 | 988 | 11,325.5 | 2025-11-23 22:39 | 2026-10-28 17:55 |
 | ain | 14,063 | 141 | 1,121.0 | 2025-11-23 23:01 | 2025-12-16 16:04 |
 | fft | 63 | 1 | 5.0 | 2025-11-23 12:03 | 2025-12-17 21:55 |
-| data | 5,471 | 55 | 218.5 | 2025-08-29 23:01 | 2026-10-28 19:01 |
+| data | 5,469 | 55 | 218.5 | 2025-08-29 23:01 | 2026-09-27 02:01 |
 | connected | 2,818 | 29 | 14.5 | 2026-04-10 10:02 | 2026-09-25 11:02 |
 | env | 0 | 1 | 0.5 | no records for this device | |
 
-Total: 220,005 items, 25,154 consumed read units. Some packets carry a device clock that had not been set yet, so their `time` lies in January 1970 (1,424 in acc, 1,424 in gyr, 1 in data). They are kept as stored; filter `time > 1.6e12` to drop them.
+Total: 219,971 items, 25,154 consumed read units. The dataset stops before 2026-10-28 18:01 UTC, when a firmware change started storing `data` values in a different unit; the 34 records from after that point (16 acc, 16 gyr, 2 data) are left out. Some packets carry a device clock that had not been set yet, so their `time` lies in January 1970 (1,424 in acc, 1,424 in gyr, 1 in data). They are kept as stored; filter `time > 1.6e12` to drop them.
 
 ## Files and schema
 
